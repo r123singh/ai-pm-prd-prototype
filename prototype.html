@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataxu License Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e1e8ed;
+            background: white;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+        }
+
+        .nav-tab:hover {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        .nav-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background-color: #f8f9fa;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 2rem;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e1e8ed;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #5a6fd8;
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background-color: #51cf66;
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        .btn-warning {
+            background-color: #ffd43b;
+            color: #333;
+        }
+
+        .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .table th,
+        .table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e1e8ed;
+        }
+
+        .table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-enabled {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-disabled {
+            background-color: #f5c6cb;
+            color: #721c24;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.25);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #667eea;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            margin-bottom: 1rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .audit-log {
+            max-height: 300px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+        }
+
+        .audit-entry {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e1e8ed;
+            font-size: 0.9rem;
+        }
+
+        .audit-entry:last-child {
+            border-bottom: none;
+        }
+
+        .feature-category {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 1px solid #e1e8ed;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+
+        .feature-category h3 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e1e8ed;
+        }
+
+        .feature-info {
+            flex: 1;
+        }
+
+        .feature-name {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-desc {
+            font-size: 0.8rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Dataxu License Management System</h1>
+            <p>Internal Product License Management for Finance Team</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('opcos')">OPCOs</button>
+            <button class="nav-tab" onclick="showTab('features')">Product Features</button>
+            <button class="nav-tab" onclick="showTab('management')">Feature Management</button>
+            <button class="nav-tab" onclick="showTab('bom')">BOM Tracking</button>
+            <button class="nav-tab" onclick="showTab('reports')">Reports</button>
+        </div>
+
+        <div id="opcos" class="tab-content active">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">24</div>
+                    <div class="metric-label">Active OPCOs</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">156</div>
+                    <div class="metric-label">Total Servers</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">34</div>
+                    <div class="metric-label">Available Features</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">98%</div>
+                    <div class="metric-label">Uptime</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Operating Companies</h2>
+                    <button class="btn btn-primary" onclick="showModal('addOpcoModal')">Add OPCO</button>
+                </div>
+                <div class="search-box">
+                    <input type="text" class="form-control" placeholder="Search OPCOs..." onkeyup="filterTable('opcoTable', this.value)">
+                </div>
+                <table class="table" id="opcoTable">
+                    <thead>
+                        <tr>
+                            <th>OPCO Name</th>
+                            <th>Product ID</th>
+                            <th>BOM Project</th>
+                            <th>Account Manager</th>
+                            <th>Server Count</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>TechCorp Solutions</td>
+                            <td>TECH-2024-001</td>
+                            <td>Analytics Platform v2.1</td>
+                            <td>Sarah Johnson</td>
+                            <td>12 → 16</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-primary" onclick="viewOpcoDetails('TECH-2024-001')">View</button>
+                                <button class="btn btn-sm btn-warning" onclick="editOpco('TECH-2024-001')">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Global Industries</td>
+                            <td>GLOB-2024-002</td>
+                            <td>Marketing Suite v1.5</td>
+                            <td>Mike Chen</td>
+                            <td>8 → 8</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-primary" onclick="viewOpcoDetails('GLOB-2024-002')">View</button>
+                                <button class="btn btn-sm btn-warning" onclick="editOpco('GLOB-2024-002')">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>DataFlow Systems</td>
+                            <td>DATA-2024-003</td>
+                            <td>Integration Hub v3.0</td>
+                            <td>Emma Rodriguez</td>
+                            <td>20 → 24</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-primary" onclick="viewOpcoDetails('DATA-2024-003')">View</button>
+                                <button class="btn btn-sm btn-warning" onclick="editOpco('DATA-2024-003')">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Legacy Corp</td>
+                            <td>LEG-2023-004</td>
+                            <td>Basic Package v1.0</td>
+                            <td>John Smith</td>
+                            <td>4 → 4</td>
+                            <td><span class="status-badge status-inactive">Inactive</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-primary" onclick="viewOpcoDetails('LEG-2023-004')">View</button>
+                                <button class="btn btn-sm btn-warning" onclick="editOpco('LEG-2023-004')">Edit</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="features" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Product Features & Capabilities</h2>
+                    <button class="btn btn-primary" onclick="showModal('addFeatureModal')">Add Feature</button>
+                </div>
+                
+                <div class="feature-category">
+                    <h3>Analytics & Reporting</h3>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-info">
+                                <div class="feature-name">Advanced Analytics Dashboard</div>
+                                <div class="feature-desc">Real-time data visualization and reporting</div>
+                            </div>
+                            <span class="status-badge status-enabled">Enabled</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-info">
+                                <div class="feature-name">Custom Report Builder</div>
+                                <div class="feature-desc">Create custom reports and schedules</div>
+                            </div>
+                            <span class="status-badge status-enabled">Enabled</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-info">
+                                <div class="feature-name">Predictive Analytics</div>
+                                <div class="feature-desc">AI-powered forecasting and insights</div>
+                            </div>
+                            <span class="status-badge status-disabled">Disabled</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-category">
+                    <h3>Marketing & CRM</h3>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-info">
+                                <div class="feature-name">Email Campaign Manager</div>
+                                <div class="feature-desc">Automated email marketing campaigns</div>
+                            </div>
+                            <span class="status-badge status-enabled">Enabled</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-info">
+                                <div class="feature-name">Lead Scoring System</div>
+                                <div class="feature-desc">Automated lead qualification and scoring</div>
+                            </div>
+                            <span class="status-badge status-enabled">Enabled</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-info">
+                                <div class="feature-name">Social Media Integration</div>
+                                <div class="feature-desc">Multi-platform social media management</div>
+                            </div>
+                            <span class="status-badge status-disabled">Disabled</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-category">
+                    <h3>Integration & API</h3>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-info">
+                                <div class="feature-name">REST API Gateway</div>
+                                <div class="feature-desc">Full REST API access for integrations</div>
+                            </div>
+                            <span class="status-badge status-enabled">Enabled</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-info">
+                                <div class="feature-name">Webhook Notifications</div>
+                                <div class="feature-desc">Real-time event notifications</div>
+                            </div>
+                            <span class="status-badge status-enabled">Enabled</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-info">
+                                <div class="feature-name">Third-party Connectors</div>
+                                <div class="feature-desc">Pre-built connectors for popular services</div>
+                            </div>
+                            <span class="status-badge status-enabled">Enabled</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="management" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Feature Toggle Management</h2>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Select OPCO:</label>
+                    <select class="form-control" id="opcoSelect" onchange="loadOpcoFeatures()">
+                        <option value="">Select an OPCO...</option>
+                        <option value="TECH-2024-001">TechCorp Solutions</option>
+                        <option value="GLOB-2024-002">Global Industries</option>
+                        <option value="DATA-2024-003">DataFlow Systems</option>
+                        <option value="LEG-2023-004">Legacy Corp</option>
+                    </select>
+                </div>
+
+                <div id="featureToggles" style="display:none;">
+                    <h3>Feature Configuration for <span id="selectedOpcoName"></span></h3>
+                    
+                    <div class="feature-category">
+                        <h4>Core Features</h4>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Description</th>
+                                    <th>Status</th>
+                                    <th>Dependencies</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>User Management</td>
+                                    <td>User authentication and authorization</td>
+                                    <td><span class="status-badge status-enabled">Enabled</span></td>
+                                    <td>Required</td>
+                                    <td>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" checked disabled>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Data Processing</td>
+                                    <td>Core data processing engine</td>
+                                    <td><span class="status-badge status-enabled">Enabled</span></td>
+                                    <td>User Management</td>
+                                    <td>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" checked onchange="toggleFeature(this, 'data-processing')">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Analytics Dashboard</td>
+                                    <td>Real-time analytics and reporting</td>
+                                    <td><span class="status-badge status-enabled">Enabled</span></td>
+                                    <td>Data Processing</td>
+                                    <td>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" checked onchange="toggleFeature(this, 'analytics-dashboard')">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>API Access</td>
+                                    <td>REST API for external integrations</td>
+                                    <td><span class="status-badge status-disabled">Disabled</span></td>
+                                    <td>User Management</td>
+                                    <td>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" onchange="toggleFeature(this, 'api-access')">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Change Audit Log</h3>
+                        </div>
+                        <div class="audit-log" id="auditLog">
+                            <div class="audit-entry">
+                                <strong>2026-01-08 14:30:00</strong> - Admin User enabled "API Access" for TechCorp Solutions
+                            </div>
+                            <div class="audit-entry">
+                                <strong>2026-01-08 12:15:00</strong> - Admin User disabled "Social Media Integration" for Global Industries
+                            </div>
+                            <div class="audit-entry">
+                                <strong>2026-01-08 10:45:00</strong> - Admin User enabled "Predictive Analytics" for DataFlow Systems
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="bom" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">BOM Parameter Tracking</h2>
+                    <button class="btn btn-primary" onclick="showModal('bomModal')">Add BOM Entry</button>
+                </div>
+                
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>OPCO</th>
+                            <th>Project Name</th>
+                            <th>Product ID</th>
+                            <th>PO Reference</th>
+                            <th>Contract Reference</th>
+                            <th>Server Count</th>
+                            <th>Node Specs</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>TechCorp Solutions</td>
+                            <td>Analytics Platform v2.1</td>
+                            <td>TECH-2024-001</td>
+                            <td>PO-2024-TC-001</td>
+                            <td>CONT-TC-2024-A1</td>
+                            <td>12 → 16</td>
+                            <td>16 CPU / 32GB RAM / 500GB</td>
+                            <td><span class="status-badge status-active">Approved</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-primary" onclick="viewBomDetails('TECH-2024-001')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Global Industries</td>
+                            <td>Marketing Suite v1.5</td>
+                            <td>GLOB-2024-002</td>
+                            <td>PO-2024-GI-002</td>
+                            <td>CONT-GI-2024-M1</td>
+                            <td>8 → 8</td>
+                            <td>8 CPU / 16GB RAM / 250GB</td>
+                            <td><span class="status-badge status-active">Approved</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-primary" onclick="viewBomDetails('GLOB-2024-002')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>DataFlow Systems</td>
+                            <td>Integration Hub v3.0</td>
+                            <td>DATA-2024-003</td>
+                            <td>PO-2024-DF-003</td>
+                            <td>CONT-DF-2024-I1</td>
+                            <td>20 → 24</td>
+                            <td>32 CPU / 64GB RAM / 1TB</td>
+                            <td><span class="status-badge status-active">Approved</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-primary" onclick="viewBomDetails('DATA-2024-003')">View</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="reports" class="tab-content">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">85%</div>
+                    <div class="metric-label">Feature Adoption Rate</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">$2.4M</div>
+                    <div class="metric-label">Total Revenue Impact</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">156</div>
+                    <div class="metric-label">Active Features</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">12</div>
+                    <div class="metric-label">Underutilized Features</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Generate Reports</h2>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Report Type:</label>
+                        <select class="form-control" id="reportType">
+                            <option value="license-usage">License Usage Report</option>
+                            <option value="feature-adoption">Feature Adoption Report</option>
+                            <option value="revenue-impact">Revenue Impact Report</option>
+                            <option value="opco-summary">OPCO Summary Report</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Date Range:</label>
+                        <select class="form-control" id="dateRange">
+                            <option value="last-30">Last 30 Days</option>
+                            <option value="last-90">Last 90 Days</option>
+                            <option value="last-year">Last Year</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Format:</label>
+                        <select class="form-control" id="reportFormat">
+                            <option value="pdf">PDF</option>
+                            <option value="csv">CSV</option>
+                            <option value="excel">Excel</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Feature Utilization Trends</h2>
+                </div>
+                <div style="height: 300px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; border-radius: 5px;">
+                    <p style="color: #666;">Chart visualization would be displayed here</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="addOpcoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('addOpcoModal')">&times;</span>
+            <h2>Add New OPCO</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">OPCO Name:</label>
+                    <input type="text" class="form-control" id="opcoName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Product ID:</label>
+                    <input type="text" class="form-control" id="productId" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">BOM Project Name:</label>
+                    <input type="text" class="form-control" id="bomProject" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Account Manager:</label>
+                    <input type="email" class="form-control" id="accountManager" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Service Delivery Manager:</label>
+                    <input type="email" class="form-control" id="serviceManager" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Requestor:</label>
+                    <input type="email" class="form-control" id="requestor" required>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="addOpco()">Add OPCO</button>
+        </div>
+    </div>
+
+    <div id="bomModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('bomModal')">&times;</span>
+            <h2>Add BOM Entry</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">OPCO:</label>
+                    <select class="form-control" id="bomOpco" required>
+                        <option value="">Select OPCO...</option>
+                        <option value="TECH-2024-001">TechCorp Solutions</option>
+                        <option value="GLOB-2024-002">Global Industries</option>
+                        <option value="DATA-2024-003">DataFlow Systems</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">PO Reference:</label>
+                    <input type="text" class="form-control" id="poReference" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Contract Reference:</label>
+                    <input type="text" class="form-control" id="contractReference" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Server Count Before:</label>
+                    <input type="number" class="form-control" id="serverCountBefore" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Server Count After:</label>
+                    <input type="number" class="form-control" id="serverCountAfter" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Node Specifications:</label>
+                    <input type="text" class="form-control" id="nodeSpecs" placeholder="e.g., 16 CPU / 32GB RAM / 500GB" required>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="addBomEntry()">Add BOM Entry</button>
+        </div>
+    </div>
+
+    <script>
+        // Tab Management
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Modal Management
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Table filtering
+        function filterTable(tableId, searchTerm) {
+            const table = document.getElementById(tableId);
+            const rows = table.getElementsByTagName('tr');
+            
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                const cells = row.getElementsByTagName('td');
+                let found = false;
+                
+                for (let j = 0; j < cells.length; j++) {
+                    if (cells[j].textContent.toLowerCase().includes(searchTerm.toLowerCase())) {
+                        found = true;
+                        break;
+                    }
+                }
+                
+                row.style.display = found ? '' : 'none';
+            }
+        }
+
+        // Feature Toggle Management
+        function loadOpcoFeatures() {
+            const select = document.getElementById('opcoSelect');
+            const togglesDiv = document.getElementById('featureToggles');
+            const nameSpan = document.getElementById('selectedOpcoName');
+            
+            if (select.value) {
+                togglesDiv.style.display = 'block';
+                nameSpan.textContent = select.options[select.selectedIndex].text;
+            } else {
+                togglesDiv.style.display = 'none';
+            }
+        }
+
+        function toggleFeature(checkbox, featureId) {
+            const isEnabled = checkbox.checked;
+            const opcoSelect = document.getElementById('opcoSelect');
+            const opcoName = opcoSelect.options[opcoSelect.selectedIndex].text;
+            const featureName = featureId.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase());
+            
+            // Update status badge
+            const row = checkbox.closest('tr');
+            const statusBadge = row.querySelector('.status-badge');
+            
+            if (isEnabled) {
+                statusBadge.textContent = 'Enabled';
+                statusBadge.className = 'status-badge status-enabled';
+            } else {
+                statusBadge.textContent = 'Disabled';
+                statusBadge.className = 'status-badge status-disabled';
+            }
+            
+            // Add to audit log
+            const auditLog = document.getElementById('auditLog');
+            const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
+            const action = isEnabled ? 'enabled' : 'disabled';
+            
+            const auditEntry = document.createElement('div');
+            auditEntry.className = 'audit-entry';
+            auditEntry.innerHTML = `<strong>${timestamp}</strong> - Admin User ${action} "${featureName}" for ${opcoName}`;
+            
+            auditLog.insertBefore(auditEntry, auditLog.firstChild);
+            
+            // Show notification
+            alert(`Feature "${featureName}" has been ${action} for ${opcoName}`);
+        }
+
+        // OPCO Management
+        function addOpco() {
+            const name = document.getElementById('opcoName').value;
+            const productId = document.getElementById('productId').value;
+            const bomProject = document.getElementById('bomProject').value;
+            const accountManager = document.getElementById('accountManager').value;
+            const serviceManager = document.getElementById('serviceManager').value;
+            const requestor = document.getElementById('requestor').value;
+            
+            if (!name || !productId || !bomProject || !accountManager || !serviceManager || !requestor) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Validate email addresses
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(accountManager) || !emailRegex.test(serviceManager) || !emailRegex.test(requestor)) {
+                alert('Please enter valid email addresses');
+                return;
+            }
+            
+            // Add new row to table
+            const table = document.getElementById('opcoTable').getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+            
+            newRow.innerHTML = `
+                <td>${name}</td>
+                <td>${productId}</td>
+                <td>${bomProject}</td>
+                <td>${accountManager.split('@')[0]}</td>
+                <td>0 → 0</td>
+                <td><span class="status-badge status-active">Active</span></td>
+                <td>
+                    <button class="btn btn-sm btn-primary" onclick="viewOpcoDetails('${productId}')">View</button>
+                    <button class="btn btn-sm btn-warning" onclick="editOpco('${productId}')">Edit</button>
+                </td>
+            `;
+            
+            // Clear form and close modal
+            document.getElementById('opcoName').value = '';
+            document.getElementById('productId').value = '';
+            document.getElementById('bomProject').value = '';
+            document.getElementById('accountManager').value = '';
+            document.getElementById('serviceManager').value = '';
+            document.getElementById('requestor').value = '';
+            
+            hideModal('addOpcoModal');
+            alert('OPCO added successfully!');
+        }
+
+        function viewOpcoDetails(productId) {
+            alert(`Viewing details for OPCO with Product ID: ${productId}`);
+        }
+
+        function editOpco(productId) {
+            alert(`Editing OPCO with Product ID: ${productId}`);
+        }
+
+        // BOM Management
+        function addBomEntry() {
+            const opco = document.getElementById('bomOpco').value;
+            const poReference = document.getElementById('poReference').value;
+            const contractReference = document.getElementById('contractReference').value;
+            const serverCountBefore = document.getElementById('serverCountBefore').value;
+            const serverCountAfter = document.getElementById('serverCountAfter').value;
+            const nodeSpecs = document.getElementById('nodeSpecs').value;
+            
+            if (!opco || !poReference || !contractReference || !serverCountBefore || !serverCountAfter || !nodeSpecs) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            alert('BOM entry added successfully!');
+            hideModal('bomModal');
+        }
+
+        function viewBomDetails(productId) {
+            alert(`Viewing BOM details for Product ID: ${productId}`);
+        }
+
+        // Report Generation
+        function generateReport() {
+            const reportType = document.getElementById('reportType').value;
+            const dateRange = document.getElementById('dateRange').value;
+            const format = document.getElementById('reportFormat').value;
+            
+            alert(`Generating ${reportType} report for ${dateRange} in ${format} format...`);
+            
+            // Simulate report generation
+            setTimeout(() => {
+                alert('Report generated successfully! Download should start automatically.');
+            }, 2000);
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Dataxu License Management System initialized');
+        });
+    </script>
+</body>
+</html>
